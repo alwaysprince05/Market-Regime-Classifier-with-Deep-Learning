@@ -1,0 +1,8 @@
+streamlit
+numpy
+pandas
+plotly
+yfinance
+scikit-learn
+tensorflow
+watchdog

@@ -4,34 +4,36 @@
 This project is an advanced Streamlit application for classifying market regimes using deep learning. It analyzes multi-asset price data, computes financial features, and applies a deep sequence model (LSTM) to detect and visualize market regimes interactively.
 
 ### Features
-- Upload CSV or fetch live data from Yahoo Finance
-- Computes log returns, rolling volatility, and rolling correlation matrices
-- Deep learning model (LSTM) for regime classification
-- Interactive, animated 3D regime surface, regime timeline, correlation heatmaps, and price charts (Plotly, dark institutional theme)
-- Sidebar for model/data parameters
-- Quant-style metric panels
+- **Data Ingestion**: Upload CSV or fetch live data from Yahoo Finance (AAPL, MSFT, GOOG, etc.).
+- **Feature Engineering**: Computes log returns, rolling volatility, and rolling correlation matrices.
+- **Deep Learning Architecture**: Utilizes an LSTM (Long Short-Term Memory) network for regime classification.
+- **Advanced Visualization**: Interactive, animated 3D regime surfaces, timeline analysis, correlation heatmaps, and price charts (Plotly, dark institutional theme).
+- **Interactive Controls**: Sidebar for adjusting lookback windows, number of regimes, LSTM units, and learning rates.
+- **Real-time Metrics**: Quant-style metric panels for average regime probabilities.
 
 ## How to Run
-1. Clone or fork this repository:
+1. Clone the repository:
    ```sh
-   git clone https://github.com/tubakhxn/market-regime-classifier.git
+   git clone https://github.com/alwaysprince05/Market-Regime-Classifier-with-Deep-Learning.git
    ```
-   Or fork using the GitHub UI (top right corner).
 2. Install dependencies:
    ```sh
    pip install -r requirements.txt
    ```
-3. Run the app:
+3. Run the application:
    ```sh
    streamlit run market_regime_classifier_app.py
    ```
 
-## Creator/Developer
-**tubakhxn**
+## Technology Stack
+- **Backend**: Python, NumPy, Pandas, Scikit-Learn
+- **Deep Learning**: TensorFlow / Keras
+- **Frontend**: Streamlit
+- **Visuals**: Plotly, Plotly Express
+- **Data Source**: Yahoo Finance (yfinance)
 
-## Forking Instructions
-- Click the "Fork" button on the top right of the GitHub repository page.
-- Clone your fork locally and follow the run instructions above.
+## Developer
+**alwaysprince05**
 
 ---
-For questions or contributions, contact tubakhxn.
+For questions or contributions, feel free to reach out.

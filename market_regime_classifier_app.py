@@ -13,6 +13,27 @@ from tensorflow.keras.optimizers import Adam
 import time
 import io
 
+# Cache the model to avoid re-training on every rerun
+@st.cache_resource
+def get_model(input_shape, num_regimes, lstm_units, dropout_rate, learning_rate, X_train, y_train, epochs):
+    with st.status("Training Deep Learning Model...", expanded=True) as status:
+        st.write("Building LSTM architecture...")
+        model = Sequential([
+            LSTM(lstm_units, input_shape=input_shape, return_sequences=False),
+            Dropout(dropout_rate),
+            Dense(num_regimes, activation="softmax")
+        ])
+        model.compile(optimizer=Adam(learning_rate), loss="categorical_crossentropy")
+        
+        st.write(f"Training on {len(X_train)} samples for {epochs} epochs...")
+        model.fit(X_train, y_train, epochs=epochs, batch_size=16, verbose=0)
+        status.update(label="Model Training Complete!", state="complete", expanded=False)
+    return model
+
+@st.cache_data
+def get_predictions(_model, X_seq):
+    return _model.predict(X_seq)
+
 st.set_page_config(
     page_title="Market Regime Classifier with Deep Learning",
     layout="wide",
@@ -127,17 +148,8 @@ def prepare_model_data(log_ret, vol, corr, lookback):
 X_seq = prepare_model_data(log_ret, vol, corr, lookback)
 
 # ==============================
-# Deep Learning Model
+# Regime Clustering (KMeans Initialization)
 # ==============================
-def build_lstm(input_shape, num_regimes, lstm_units, dropout_rate, learning_rate):
-    model = Sequential([
-        LSTM(lstm_units, input_shape=input_shape, return_sequences=False),
-        Dropout(dropout_rate),
-        Dense(num_regimes, activation="softmax")
-    ])
-    model.compile(optimizer=Adam(learning_rate), loss="categorical_crossentropy")
-    return model
-
 # Dummy regime labels for unsupervised training (simulate with KMeans)
 from sklearn.cluster import KMeans
 if len(X_seq) > 0:
@@ -153,9 +165,17 @@ y_train, y_test = y_seq[:split], y_seq[split:]
 
 # Model Training
 if len(X_train) > 0:
-    model = build_lstm(X_train.shape[1:], num_regimes, lstm_units, dropout_rate, learning_rate)
-    history = model.fit(X_train, y_train, epochs=epochs, batch_size=16, verbose=0)
-    regime_probs = model.predict(X_seq)
+    model = get_model(
+        X_train.shape[1:], 
+        num_regimes, 
+        lstm_units, 
+        dropout_rate, 
+        learning_rate, 
+        X_train, 
+        y_train, 
+        epochs
+    )
+    regime_probs = get_predictions(model, X_seq)
 else:
     regime_probs = np.zeros((0, num_regimes))
 
